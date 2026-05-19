@@ -1,3 +1,13 @@
+/* ===== VARIABLES ===== */
+:root {
+    --bg-color: #0a0a1a;
+    --text-color: #ffffff;
+    --primary: #00e5ff;
+    --secondary: #d49afe;
+    --accent: #ff00c3;
+    --card-bg: rgba(10, 10, 40, 0.5);
+}
+
 /* ===== RESET Y BASE ===== */
 * {
     margin: 0;
@@ -5,23 +15,25 @@
     box-sizing: border-box;
 }
 
-html,
-body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: 'Segoe UI', 'Arial', sans-serif;
-    color: #ffffff;
-    background: #0a0a1a;
-    background-image: url("../images/fondo.jpeg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.7);
-    position: relative;
+html {
+    scroll-behavior: smooth;
 }
 
-/* ===== HAZ DE LUZ ANIMADO EN EL FONDO ===== */
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+    color: var(--text-color);
+    background: var(--bg-color);
+    background-image: url("../images/fondo.jpeg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* HAZ DE LUZ ANIMADO EN EL FONDO */
 body::after {
     content: "";
     position: fixed;
@@ -29,163 +41,207 @@ body::after {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 20% 50%, rgba(0, 229, 255, 0.08) 0%, transparent 60%);
-    animation: sweepLight 12s infinite linear;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 229, 255, 0.05) 0%, transparent 60%);
+    animation: sweepLight 15s infinite linear;
     pointer-events: none;
     z-index: 0;
 }
-
 @keyframes sweepLight {
-    0% {
-        transform: translate(-30%, -30%) rotate(0deg);
-    }
-
-    100% {
-        transform: translate(30%, 30%) rotate(360deg);
-    }
+    0% { transform: translate(-30%, -30%) rotate(0deg); }
+    100% { transform: translate(30%, 30%) rotate(360deg); }
 }
 
-/* ===== CONTENEDOR PRINCIPAL ===== */
-.container {
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
     width: 100%;
-    height: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    padding: 1.5vh 3vw;
-    background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.5) 100%);
+    padding: 1.5rem 5%;
+    background: rgba(10, 10, 26, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    z-index: 1000;
+}
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Contenedor general de secciones */
+section {
     position: relative;
     z-index: 1;
+    padding: 5rem 5%;
+    width: 100%;
 }
 
-.slide {
+/* Hero Section */
+.hero {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    width: 100%;
-    max-height: 100%;
+    align-items: center;
     text-align: center;
-    z-index: 2;
+    padding-top: 8rem;
+}
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--secondary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3em;
+    text-shadow: 0 0 20px rgba(212, 154, 254, 0.5);
+}
+.hero .subtitulo {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    color: #ccd9ff;
+    max-width: 800px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.btn {
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #0077ff);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    border: none;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+}
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+.btn-secondary:hover {
+    background: rgba(0, 229, 255, 0.1);
 }
 
-/* ===== BADGE ===== */
+/* Badge */
 .badge {
     display: inline-block;
-    padding: 0.3em 1.2em;
+    padding: 0.4em 1.5em;
     background: rgba(0, 255, 255, 0.15);
     border: 1px solid rgba(0, 255, 255, 0.4);
     border-radius: 50px;
-    color: #00e5ff;
-    font-size: 0.8rem;
+    color: var(--primary);
+    font-size: 0.9rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 1vh;
+    margin-bottom: 1.5rem;
     backdrop-filter: blur(10px);
     animation: pulseBadge 3s infinite;
 }
-
 @keyframes pulseBadge {
-
-    0%,
-    100% {
-        box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
-    }
-
-    50% {
-        box-shadow: 0 0 18px rgba(0, 229, 255, 0.8);
-    }
+    0%, 100% { box-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
+    50% { box-shadow: 0 0 18px rgba(0, 229, 255, 0.8); }
 }
 
-/* ===== BADGE IA EN TARJETAS ===== */
-.badge-ia {
-    display: inline-block;
-    padding: 0.3em 0.8em;
-    background: rgba(212, 154, 254, 0.15);
-    border: 1px solid rgba(212, 154, 254, 0.4);
-    border-radius: 30px;
-    color: #f0c8ff;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-top: -0.2em;
-    margin-bottom: 0.4em;
-    backdrop-filter: blur(5px);
-    box-shadow: 0 0 10px rgba(212, 154, 254, 0.2);
-    animation: pulseBadgeIA 3s infinite alternate;
+/* Stats Section */
+.stats {
+    background: rgba(10, 10, 30, 0.7);
+    padding: 4rem 5%;
+    border-top: 1px solid rgba(0, 229, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
-
-@keyframes pulseBadgeIA {
-    0% {
-        box-shadow: 0 0 5px rgba(212, 154, 254, 0.2);
-        border-color: rgba(212, 154, 254, 0.3);
-    }
-    100% {
-        box-shadow: 0 0 15px rgba(212, 154, 254, 0.6);
-        border-color: rgba(212, 154, 254, 0.8);
-        color: #ffffff;
-    }
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
-
-/* ===== TIPOGRAFÍA ===== */
-h1 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+.stat-item {
+    text-align: center;
+}
+.stat-number {
+    font-size: 2.5rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #ff00c3, #d49afe, #00e5ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.2em;
-    text-shadow: 0 0 20px rgba(212, 154, 254, 0.5);
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+.stat-text {
+    font-size: 1rem;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.subtitulo {
-    font-size: clamp(0.8rem, 1.5vw, 0.95rem);
-    opacity: 0.8;
-    margin-bottom: 2vh;
-    color: #ccd9ff;
+/* Titles for sections */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: white;
+}
+.section-title span {
+    color: var(--primary);
 }
 
-.instructor {
-    color: #d49afe;
-    margin-top: 2vh;
-    font-size: 0.9rem;
-    font-weight: 600;
+/* Catálogo de Cursos */
+.cursos {
+    padding-top: 5rem;
 }
-
-/* ===== CUADRÍCULA 2x2 (más compacta) ===== */
 .grid-cursos {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.8vw;
-    max-width: 700px;
-    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
     margin: 0 auto;
     justify-items: center;
-    align-items: center;
 }
-
-/* ===== WRAPPER ===== */
 .curso-wrapper {
     position: relative;
     width: 100%;
-    max-width: 280px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    z-index: auto;
 }
 
-/* ===== TARJETAS DE CURSO (más pequeñas) ===== */
+/* Tarjetas de Curso */
 .tarjeta-curso {
-    position: relative;
-    background: rgba(10, 10, 40, 0.5);
+    background: var(--card-bg);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(0, 255, 255, 0.25);
     border-radius: 18px;
-    padding: 1.2em 0.8em;
+    padding: 2rem 1.5rem;
     width: 100%;
     cursor: pointer;
     transition: all 0.4s ease;
@@ -193,130 +249,91 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    min-height: 150px;
+    min-height: 250px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 255, 255, 0.05);
+    position: relative;
     overflow: hidden;
-    z-index: auto;
 }
-
-/* Reflejo shimmer */
-.tarjeta-curso::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transform: skewX(-25deg);
-    animation: shimmer 4s infinite;
-}
-
-@keyframes shimmer {
-    0% {
-        left: -150%;
-    }
-
-    60% {
-        left: 150%;
-    }
-
-    100% {
-        left: 150%;
-    }
-}
-
 .tarjeta-curso:hover {
-    border-color: #00e5ff;
+    border-color: var(--primary);
     box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), inset 0 0 60px rgba(0, 255, 255, 0.1);
-    background: rgba(10, 10, 50, 0.7);
+    background: rgba(10, 10, 50, 0.8);
+    transform: translateY(-5px);
 }
 
-/* Número */
 .curso-numero {
-    font-size: 3rem;
+    font-size: 4rem;
     font-weight: 900;
     line-height: 1;
-    background: linear-gradient(135deg, #00e5ff, #d49afe);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
     opacity: 0.9;
-    margin-bottom: 0.05em;
+    margin-bottom: 0.5rem;
     text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
-    animation: floatNumber 3s ease-in-out infinite;
 }
 
-@keyframes floatNumber {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
+.badge-ia {
+    display: inline-block;
+    padding: 0.4em 1em;
+    background: rgba(212, 154, 254, 0.15);
+    border: 1px solid rgba(212, 154, 254, 0.4);
+    border-radius: 30px;
+    color: #f0c8ff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 10px rgba(212, 154, 254, 0.2);
 }
 
 .tarjeta-curso h3 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 0.2em 0;
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
-/* Duración (junto con distribución) */
-.tarjeta-curso .duracion {
-    font-size: 0.75rem;
+.duracion {
+    font-size: 0.9rem;
     color: #ccd9ff;
-    margin: 0.1em 0;
-    font-weight: 500;
-    line-height: 1.3;
+    margin-bottom: 0.5rem;
 }
-
 .dist-horas {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: #aaa;
-    font-weight: 400;
+    margin-top: 0.3rem;
 }
-
-/* Precio original tachado */
 .precio-original {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     color: #aaa;
     text-decoration: line-through;
-    margin: 0.2em 0 0;
-    font-weight: 500;
+    margin-top: 1rem;
 }
-
-/* Precio especial */
 .precio-especial {
-    font-size: 0.85rem;
+    font-size: 1.1rem;
     color: #ffeb3b;
     font-weight: 700;
-    margin: 0.1em 0;
-    text-shadow: 0 0 8px rgba(255, 235, 59, 0.5);
+    margin-top: 0.2rem;
 }
 
-/* ===== MODAL (sin cambios) ===== */
+/* Modales */
 .modal-curso {
     display: none;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70vw;
-    max-width: 800px;
+    width: 80vw;
+    max-width: 900px;
     background: rgba(8, 8, 30, 0.95);
     backdrop-filter: blur(30px);
     border: 1px solid rgba(0, 255, 255, 0.5);
     border-radius: 24px;
-    padding: 2.8rem 2rem 2rem;
+    padding: 3rem;
     z-index: 9999;
     box-shadow: 0 0 80px rgba(0, 229, 255, 0.3), 0 30px 50px rgba(0, 0, 0, 0.8);
     flex-direction: row;
@@ -325,90 +342,212 @@ h1 {
     gap: 1.5rem;
     transition: opacity 0.3s ease;
 }
-
-.curso-wrapper:hover .modal-curso {
-    display: flex;
-}
-
-.curso-wrapper.modal-abierto .modal-curso {
-    display: flex;
-}
+.curso-wrapper.modal-abierto .modal-curso { display: flex; }
 
 .modal-cerrar {
     position: absolute;
-    top: 12px;
-    right: 18px;
+    top: 15px;
+    right: 20px;
     background: transparent;
     border: none;
-    color: #ffffff;
-    font-size: 2.2rem;
+    color: white;
+    font-size: 2.5rem;
     cursor: pointer;
     opacity: 0.7;
     z-index: 10001;
 }
-
-.modal-cerrar:hover {
-    opacity: 1;
-    color: #00e5ff;
-}
+.modal-cerrar:hover { opacity: 1; color: var(--primary); }
 
 .item-modal {
     flex: 1;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 16px;
-    padding: 1.8rem 0.8rem;
+    padding: 2rem 1rem;
     text-decoration: none;
-    color: #ffffff;
-    font-weight: bold;
-    transition: all 0.3s;
+    color: white;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 10002;
-    gap: 0.5em;
+    transition: all 0.3s;
 }
-
 .item-modal:hover {
     background: rgba(0, 229, 255, 0.1);
-    border-color: #00e5ff;
-    color: #00e5ff;
-    transform: scale(1.03);
-    box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+    border-color: var(--primary);
+    transform: scale(1.05);
 }
-
 .item-num {
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 900;
-    color: #d49afe;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
 }
-
-.item-nombre {
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
+.item-nombre { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
 .item-horas {
     font-size: 0.9rem;
     background: rgba(0, 229, 255, 0.2);
-    padding: 0.2em 1em;
+    padding: 0.3em 1em;
     border-radius: 20px;
-    color: #00e5ff;
+    color: var(--primary);
 }
 
-/* ===== BOTÓN FLOTANTE WHATSAPP - Posición al 25% de la ventana ===== */
+/* Metodología */
+.metodologia {
+    background: rgba(10, 10, 20, 0.8);
+}
+.metodologia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.metodo-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.metodo-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary);
+}
+.metodo-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.metodo-card h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+.metodo-card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Instructor */
+.instructor {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 5rem 5%;
+}
+.instructor-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.instructor-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+.instructor-bio h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+.instructor-bio .subtitle {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+.instructor-bio p {
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* FAQ */
+.faq {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.faq-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+.faq-question {
+    padding: 1.5rem;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.faq-question:hover {
+    color: var(--primary);
+}
+.faq-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: #ccc;
+    line-height: 1.6;
+}
+.faq-item.active .faq-answer {
+    padding: 0 1.5rem 1.5rem;
+    max-height: 500px;
+}
+.faq-icon {
+    transition: transform 0.3s;
+}
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+/* Footer */
+footer {
+    background: #050510;
+    padding: 3rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.3s;
+}
+.footer-links a:hover {
+    color: var(--primary);
+}
+.copyright {
+    color: #666;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+/* WhatsApp Btn */
 .btn-wa-flotante {
     position: fixed;
-    top: 25%;
-    /* 25% desde el borde superior */
-    transform: translateY(-50%);
-    /* centra el botón en ese punto */
-    right: 25px;
-    /* separación derecha (ajústala si quieres) */
+    bottom: 30px;
+    right: 30px;
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -419,96 +558,21 @@ h1 {
     justify-content: center;
     z-index: 9998;
     transition: transform 0.3s, box-shadow 0.3s;
-    overflow: visible;
-    animation: pulseWA 2s infinite;
 }
-
-/* Anillo expansivo animado */
-.btn-wa-flotante::before {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: -6px;
-    right: -6px;
-    bottom: -6px;
-    border-radius: 50%;
-    border: 3px solid rgba(37, 211, 102, 0.8);
-    animation: ringWA 2s infinite;
-    z-index: -1;
-}
-
-/* Brillo que recorre el borde */
-.btn-wa-flotante::after {
-    content: "";
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-    animation: rotateGlow 3s linear infinite;
-    z-index: -1;
-}
-
-/* Imagen del botón */
 .btn-wa-flotante img {
     width: 65%;
     height: 65%;
     object-fit: contain;
     z-index: 1;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
-
-/* Efecto hover: mantiene el centrado vertical y agrega escala */
 .btn-wa-flotante:hover {
-    transform: translateY(-50%) scale(1.15);
+    transform: scale(1.15);
     box-shadow: 0 6px 30px rgba(37, 211, 102, 0.9);
 }
 
-/* Animación de pulso */
-@keyframes pulseWA {
-    0% {
-        box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6);
-    }
-
-    50% {
-        box-shadow: 0 4px 40px rgba(37, 211, 102, 0.9), 0 0 60px rgba(37, 211, 102, 0.3);
-    }
-
-    100% {
-        box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6);
-    }
-}
-
-/* Animación del anillo expansivo */
-@keyframes ringWA {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
-}
-
-/* Animación de brillo giratorio */
-@keyframes rotateGlow {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* ===== OCULTAR NO USADOS (opcional, según tu sitio) ===== */
-.nav,
-.modal,
-pre,
-ul {
-    display: none;
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+    .modal-curso { flex-direction: column; width: 90vw; padding: 2rem 1rem; }
 }
