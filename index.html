@@ -62,142 +62,178 @@
     <!-- Cursos Section -->
     <section class="cursos" id="cursos">
         <h2 class="section-title">Nuestros <span>Cursos</span></h2>
-        <div class="grid-cursos">
-            <!-- Curso 1 -->
-            <div class="curso-wrapper">
-                <div class="tarjeta-curso" data-curso="web-basico">
-                    <span class="curso-numero">1</span>
-                    <span class="badge-ia">✨ Integrado con IA</span>
-                    <h3>Crea tu propia página web</h3>
-                    <p class="duracion">⏱ 10h <span class="dist-horas">🖥️ 5h guiadas · 💻 5h prácticas</span></p>
-                    <p class="precio-original">💰 $320.000</p>
-                    <p class="precio-especial">Precio: $100.000 COP</p>
-                    <button
-                        style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
-                        onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
-                        Detalles</button>
-                </div>
-                <div class="modal-curso">
-                    <button class="modal-cerrar">&times;</button>
-                    <a href="pr/index.html" class="item-modal">
-                        <span class="item-num">1</span>
-                        <span class="item-nombre">Antigravity</span>
-                        <span class="item-horas">2h</span>
-                    </a>
-                    <a href="pr/index.html" class="item-modal">
-                        <span class="item-num">2</span>
-                        <span class="item-nombre">HTML Básico</span>
-                        <span class="item-horas">6h</span>
-                    </a>
-                    <a href="pr/index.html" class="item-modal">
-                        <span class="item-num">3</span>
-                        <span class="item-nombre">Gemini & ChatGPT</span>
-                        <span class="item-horas">2h</span>
-                    </a>
-                </div>
-            </div>
+        
+        <div class="carousel-container">
+            <!-- Botón Anterior -->
+            <button class="carousel-btn prev-btn" aria-label="Curso anterior">&lsaquo;</button>
+            
+            <div class="carousel-track-container">
+                <div class="carousel-track">
+                    
+                    <!-- Curso 1: Crea tu propia página web -->
+                    <div class="curso-wrapper">
+                        <div class="tarjeta-curso" data-curso="web-basico">
+                            <span class="curso-numero">1</span>
+                            <span class="badge-ia">✨ Integrado con IA</span>
+                            <h3>Crea tu propia página web</h3>
+                            <p class="duracion">⏱ 10h <span class="dist-horas">🖥️ 5h guiadas · 💻 5h prácticas</span></p>
+                            <p class="precio-original">💰 $320.000</p>
+                            <p class="precio-especial">Precio: $100.000 COP</p>
+                            <button
+                                style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
+                                onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
+                                Detalles</button>
+                        </div>
+                        <div class="modal-curso" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px; width: 90vw;">
+                            <button class="modal-cerrar">&times;</button>
+                            <h3 style="color:var(--primary); font-size:1.5rem; margin-bottom:1.5rem; text-transform: uppercase; letter-spacing: 1px;">Crea tu propia página web</h3>
+                            <p style="color:#ccd9ff; margin-bottom:1.5rem; font-size:0.95rem;">Construye tu primer sitio web desde cero estructurando código semántico y estilos atractivos.</p>
+                            <div style="display: flex; gap: 1rem; width: 100%; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                                <a href="pr/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">1</span>
+                                    <span class="item-nombre">Antigravity</span>
+                                    <span class="item-horas">2h</span>
+                                </a>
+                                <a href="pr/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">2</span>
+                                    <span class="item-nombre">HTML Básico</span>
+                                    <span class="item-horas">6h</span>
+                                </a>
+                                <a href="pr/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">3</span>
+                                    <span class="item-nombre">Gemini & ChatGPT</span>
+                                    <span class="item-horas">2h</span>
+                                </a>
+                            </div>
+                            <a href="pr.html" class="btn btn-primary" style="padding: 0.6rem 2rem; border-radius: 20px; font-size: 0.95rem; text-decoration: none;">Ver Temario Completo y Recursos</a>
+                        </div>
+                    </div>
 
-            <!-- Curso 2 -->
-            <div class="curso-wrapper">
-                <div class="tarjeta-curso" data-curso="logica">
-                    <span class="curso-numero">2</span>
-                    <span class="badge-ia">✨ Integrado con IA</span>
-                    <h3>Lógica de Programación con Python</h3>
-                    <p class="duracion">⏱ 20h <span class="dist-horas">🖥️ 10h guiadas · 💻 10h prácticas</span></p>
-                    <p class="precio-original">💰 $420.000</p>
-                    <p class="precio-especial">Precio: $150.000 COP</p>
-                    <button
-                        style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
-                        onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
-                        Detalles</button>
-                </div>
-                <div class="modal-curso">
-                    <button class="modal-cerrar">&times;</button>
-                    <a href="pr/modulo3/index.html" class="item-modal">
-                        <span class="item-num">1</span>
-                        <span class="item-nombre">Lógica y Algoritmos</span>
-                        <span class="item-horas">8h</span>
-                    </a>
-                    <a href="pr/modulo3/index.html" class="item-modal">
-                        <span class="item-num">2</span>
-                        <span class="item-nombre">Python Esencial</span>
-                        <span class="item-horas">8h</span>
-                    </a>
-                    <a href="pr/modulo3/index.html" class="item-modal">
-                        <span class="item-num">3</span>
-                        <span class="item-nombre">Proyectos Lógicos</span>
-                        <span class="item-horas">4h</span>
-                    </a>
-                </div>
-            </div>
+                    <!-- Curso 2: Lógica de Programación con Python -->
+                    <div class="curso-wrapper">
+                        <div class="tarjeta-curso" data-curso="logica">
+                            <span class="curso-numero">2</span>
+                            <span class="badge-ia">✨ Integrado con IA</span>
+                            <h3>Lógica de Programación con Python</h3>
+                            <p class="duracion">⏱ 20h <span class="dist-horas">🖥️ 10h guiadas · 💻 10h prácticas</span></p>
+                            <p class="precio-original">💰 $420.000</p>
+                            <p class="precio-especial">Precio: $150.000 COP</p>
+                            <button
+                                style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
+                                onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
+                                Detalles</button>
+                        </div>
+                        <div class="modal-curso" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px; width: 90vw;">
+                            <button class="modal-cerrar">&times;</button>
+                            <h3 style="color:var(--primary); font-size:1.5rem; margin-bottom:1.5rem; text-transform: uppercase; letter-spacing: 1px;">Lógica de Programación</h3>
+                            <p style="color:#ccd9ff; margin-bottom:1.5rem; font-size:0.95rem;">Aprende el pensamiento lógico estructurando algoritmos y scripts con Python.</p>
+                            <div style="display: flex; gap: 1rem; width: 100%; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                                <a href="pr/modulo3/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">1</span>
+                                    <span class="item-nombre">Lógica y Algoritmos</span>
+                                    <span class="item-horas">8h</span>
+                                </a>
+                                <a href="pr/modulo3/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">2</span>
+                                    <span class="item-nombre">Python Esencial</span>
+                                    <span class="item-horas">8h</span>
+                                </a>
+                                <a href="pr/modulo3/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">3</span>
+                                    <span class="item-nombre">Proyectos Lógicos</span>
+                                    <span class="item-horas">4h</span>
+                                </a>
+                            </div>
+                            <a href="pr.html" class="btn btn-primary" style="padding: 0.6rem 2rem; border-radius: 20px; font-size: 0.95rem; text-decoration: none;">Ver Temario Completo y Recursos</a>
+                        </div>
+                    </div>
 
-            <!-- Curso 3 -->
-            <div class="curso-wrapper">
-                <div class="tarjeta-curso" data-curso="fullstack">
-                    <span class="curso-numero">03</span>
-                    <span class="badge-ia">✨ Integrado con IA</span>
-                    <h3>Desarrollo Web Full Stack</h3>
-                    <p class="duracion">⏱ 30h <span class="dist-horas">🖥️ 15h guiadas · 💻 15h prácticas</span></p>
-                    <p class="precio-original">💰 $720.000</p>
-                    <p class="precio-especial">Precio: $300.000 COP</p>
-                    <button
-                        style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
-                        onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
-                        Detalles</button>
-                </div>
-                <div class="modal-curso">
-                    <button class="modal-cerrar">&times;</button>
-                    <a href="pri/modulo1/index.html" class="item-modal">
-                        <span class="item-num">1</span>
-                        <span class="item-nombre">MySQL</span>
-                        <span class="item-horas">8h</span>
-                    </a>
-                    <a href="pri/modulo2/index.html" class="item-modal">
-                        <span class="item-num">2</span>
-                        <span class="item-nombre">Backend con Python</span>
-                        <span class="item-horas">12h</span>
-                    </a>
-                    <a href="pri/modulo3/index.html" class="item-modal">
-                        <span class="item-num">3</span>
-                        <span class="item-nombre">Frontend con React</span>
-                        <span class="item-horas">10h</span>
-                    </a>
-                </div>
-            </div>
+                    <!-- Curso 3: Desarrollo Web Full Stack -->
+                    <div class="curso-wrapper">
+                        <div class="tarjeta-curso" data-curso="fullstack">
+                            <span class="curso-numero">3</span>
+                            <span class="badge-ia">✨ Integrado con IA</span>
+                            <h3>Desarrollo Web Full Stack</h3>
+                            <p class="duracion">⏱ 30h <span class="dist-horas">🖥️ 15h guiadas · 💻 15h prácticas</span></p>
+                            <p class="precio-original">💰 $720.000</p>
+                            <p class="precio-especial">Precio: $300.000 COP</p>
+                            <button
+                                style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
+                                onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
+                                Detalles</button>
+                        </div>
+                        <div class="modal-curso" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px; width: 90vw;">
+                            <button class="modal-cerrar">&times;</button>
+                            <h3 style="color:var(--primary); font-size:1.5rem; margin-bottom:1.5rem; text-transform: uppercase; letter-spacing: 1px;">Desarrollo Web Full Stack</h3>
+                            <p style="color:#ccd9ff; margin-bottom:1.5rem; font-size:0.95rem;">Domina bases de datos MySQL, servidores backend en Python e interfaces frontend con React.</p>
+                            <div style="display: flex; gap: 1rem; width: 100%; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                                <a href="pri/modulo1/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">1</span>
+                                    <span class="item-nombre">MySQL</span>
+                                    <span class="item-horas">8h</span>
+                                </a>
+                                <a href="pri/modulo2/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">2</span>
+                                    <span class="item-nombre">Backend Python</span>
+                                    <span class="item-horas">12h</span>
+                                </a>
+                                <a href="pri/modulo3/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">3</span>
+                                    <span class="item-nombre">Frontend React</span>
+                                    <span class="item-horas">10h</span>
+                                </a>
+                            </div>
+                            <a href="pri.html" class="btn btn-primary" style="padding: 0.6rem 2rem; border-radius: 20px; font-size: 0.95rem; text-decoration: none;">Ver Temario Completo y Recursos</a>
+                        </div>
+                    </div>
 
-            <!-- Curso 4 -->
-            <div class="curso-wrapper">
-                <div class="tarjeta-curso" data-curso="ia">
-                    <span class="curso-numero">04</span>
-                    <span class="badge-ia">🧠 Especialidad IA</span>
-                    <h3>Chatbots y Agentes IA</h3>
-                    <p class="duracion">⏱ 32h <span class="dist-horas">🖥️ 16h guiadas · 💻 16h prácticas</span></p>
-                    <p class="precio-original">💰 $1.520.000</p>
-                    <p class="precio-especial">Precio: $600.000 COP</p>
-                    <button
-                        style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
-                        onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
-                        Detalles</button>
-                </div>
-                <div class="modal-curso">
-                    <button class="modal-cerrar">&times;</button>
-                    <a href="ai/index.html" class="item-modal">
-                        <span class="item-num">1</span>
-                        <span class="item-nombre">Python para Datos</span>
-                        <span class="item-horas">10h</span>
-                    </a>
-                    <a href="ai/index.html" class="item-modal">
-                        <span class="item-num">2</span>
-                        <span class="item-nombre">Fundamentos de IA</span>
-                        <span class="item-horas">12h</span>
-                    </a>
-                    <a href="ai/index.html" class="item-modal">
-                        <span class="item-num">3</span>
-                        <span class="item-nombre">Chatbots y Agentes IA</span>
-                        <span class="item-horas">10h</span>
-                    </a>
+                    <!-- Curso 4: Chatbots y Agentes IA -->
+                    <div class="curso-wrapper">
+                        <div class="tarjeta-curso" data-curso="ia">
+                            <span class="curso-numero">4</span>
+                            <span class="badge-ia">🧠 Especialidad IA</span>
+                            <h3>Chatbots y Agentes IA</h3>
+                            <p class="duracion">⏱ 32h <span class="dist-horas">🖥️ 16h guiadas · 💻 16h prácticas</span></p>
+                            <p class="precio-original">💰 $1.520.000</p>
+                            <p class="precio-especial">Precio: $600.000 COP</p>
+                            <button
+                                style="margin-top:1rem; background:rgba(0,229,255,0.2); color:#00e5ff; border:1px solid #00e5ff; border-radius:20px; padding:0.5rem 1rem; cursor:pointer;"
+                                onclick="this.closest('.curso-wrapper').classList.add('modal-abierto'); event.stopPropagation();">Ver
+                                Detalles</button>
+                        </div>
+                        <div class="modal-curso" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px; width: 90vw;">
+                            <button class="modal-cerrar">&times;</button>
+                            <h3 style="color:var(--primary); font-size:1.5rem; margin-bottom:1.5rem; text-transform: uppercase; letter-spacing: 1px;">Chatbots y Agentes IA</h3>
+                            <p style="color:#ccd9ff; margin-bottom:1.5rem; font-size:0.95rem;">Construye asistentes conversacionales y orquesta agentes autónomos con flujos RAG avanzados.</p>
+                            <div style="display: flex; gap: 1rem; width: 100%; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                                <a href="ai/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">1</span>
+                                    <span class="item-nombre">Python Datos</span>
+                                    <span class="item-horas">10h</span>
+                                </a>
+                                <a href="ai/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">2</span>
+                                    <span class="item-nombre">Fundamentos IA</span>
+                                    <span class="item-horas">12h</span>
+                                </a>
+                                <a href="ai/index.html" class="item-modal" style="flex: 1; min-width: 160px; max-width: 200px;">
+                                    <span class="item-num">3</span>
+                                    <span class="item-nombre">Chatbots & Agentes</span>
+                                    <span class="item-horas">10h</span>
+                                </a>
+                            </div>
+                            <a href="ai.html" class="btn btn-primary" style="padding: 0.6rem 2rem; border-radius: 20px; font-size: 0.95rem; text-decoration: none;">Ver Temario Completo y Recursos</a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+            
+            <!-- Botón Siguiente -->
+            <button class="carousel-btn next-btn" aria-label="Curso siguiente">&rsaquo;</button>
+            
+            <!-- Indicadores -->
+            <div class="carousel-dots"></div>
         </div>
     </section>
 

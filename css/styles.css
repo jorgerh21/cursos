@@ -576,3 +576,122 @@ footer {
     .hero h1 { font-size: 2.2rem; }
     .modal-curso { flex-direction: column; width: 90vw; padding: 2rem 1rem; }
 }
+
+/* ===== ESTILOS DEL CARRUSEL DE CURSOS ===== */
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3.5rem; /* Espacio para las flechas laterales */
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+/* Las tarjetas del curso dentro del carrusel */
+.carousel-track .curso-wrapper {
+    flex: 0 0 calc(33.333% - 1.333rem); /* 3 columnas por defecto */
+    min-width: 280px;
+}
+
+/* Flechas de Navegación */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 40, 0.7);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: var(--primary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    user-select: none;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 229, 255, 0.15);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    box-shadow: none;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+/* Indicadores de Puntos (Dots) */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    transform: scale(1.2);
+}
+
+/* Responsivo para el Carrusel */
+@media (max-width: 992px) {
+    .carousel-track .curso-wrapper {
+        flex: 0 0 calc(50% - 1rem); /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        padding: 0 2.5rem;
+    }
+    .carousel-track .curso-wrapper {
+        flex: 0 0 100%; /* 1 columna en móviles */
+    }
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+    .prev-btn { left: -10px; }
+    .next-btn { right: -10px; }
+}
